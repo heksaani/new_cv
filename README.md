@@ -19,4 +19,4 @@ Then open http://localhost:8000. `cv.pdf` is only created on GitHub.
 
 ## How it works
 
-`cv.yml` (content) → `build.py` (checks and calculates) → `templates/index.html` (structure) + `static/style.css` (look) → `site/`
+`content.yml` (content) → `build.py` (checks and calculates) → `templates/index.html` (structure) + `static/style.css` (look) → `site/`

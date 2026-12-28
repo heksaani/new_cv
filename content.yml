@@ -13,11 +13,10 @@ links:
     url: https://www.linkedin.com/in/heidi-putkuri/
 
 profile: >
-  I have hands-on experience in next-generation sequencing (NGS) data analysis,
-  spanning human genetics and microbial research. I build automated, reproducible
-  analysis pipelines and apply machine learning to biological data, in
-  high-performance and cloud computing environments. I currently work in public
-  health, automating viral sequencing data analysis and migrating databases.
+  I build automated data pipelines and databases, mainly with Python and SQL.
+  My background is in bioinformatics, so I am used to large, complex datasets
+  and to making analyses reproducible. I enjoy turning manual work into
+  reliable, tested tools.
 
 experience:
   - title: Bioinformatician
