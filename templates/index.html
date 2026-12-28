@@ -1,0 +1,117 @@
+{% macro axis() %}
+<div class="axis" aria-hidden="true">
+  {% for year, left in years %}
+  <span style="left: {{ left }}%">{{ year }}</span>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro tools(entry) %}
+{% if entry.tools is defined %}
+<p class="tools">{{ entry.tools | join(", ") }}</p>
+{% endif %}
+{% endmacro %}
+
+{% macro dated_entry(entry) %}
+<article class="entry">
+  <div class="track" aria-hidden="true"><i style="left: {{ entry.left }}%; width: {{ entry.width }}%"></i></div>
+  <div class="heading">
+    <h3>{{ entry.title }}</h3>
+    <p class="dates">{{ entry.dates }}</p>
+  </div>
+  <p class="place">{% if entry.url is defined %}<a href="{{ entry.url }}">{{ entry.place }}</a>{% else %}{{ entry.place }}{% endif %}</p>
+  {% if entry.points is defined %}
+  <ul>
+    {% for point in entry.points %}
+    <li>{{ point | md }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {{ tools(entry) }}
+</article>
+{% endmacro %}
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ cv.name }}, CV</title>
+  <meta name="description" content="{{ cv.tagline }}">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>{{ cv.name }}</h1>
+    <p class="tagline">{{ cv.tagline }}</p>
+    <ul class="links">
+      <li>{{ cv.location }}</li>
+      <li><a href="mailto:{{ cv.email }}">{{ cv.email }}</a></li>
+      {% for link in cv.links %}
+      <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+      {% endfor %}
+    </ul>
+    <p class="profile">{{ cv.profile | md }}</p>
+  </header>
+
+  <main>
+    <section id="experience">
+      <h2>Experience</h2>
+      {{ axis() }}
+      {% for entry in cv.experience %}
+      {{ dated_entry(entry) }}
+      {% endfor %}
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      {% for project in cv.projects %}
+      <article class="entry project">
+        <div class="heading">
+          <h3>{{ project.title }}</h3>
+          <p class="dates">{{ project.year }}</p>
+        </div>
+        <p>{{ project.text | md }}</p>
+        {{ tools(project) }}
+        {% if project.links is defined %}
+        <ul class="links">
+          {% for link in project.links %}
+          <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if project.image is defined %}
+        <details>
+          <summary>Show picture</summary>
+          <img src="{{ project.image }}" alt="{{ project.image_alt | default('') }}" loading="lazy">
+        </details>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      {{ axis() }}
+      {% for entry in cv.education %}
+      {{ dated_entry(entry) }}
+      {% endfor %}
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl>
+        {% for skill in cv.skills %}
+        <div>
+          <dt>{{ skill.group }}</dt>
+          <dd>{{ skill['items'] | join(", ") }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+    </section>
+  </main>
+
+  <footer class="screen-only">Updated {{ updated.day }} {{ updated.strftime("%B %Y") }}</footer>
+</body>
+</html>

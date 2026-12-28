@@ -1,0 +1,173 @@
+# The only file you edit to update the page.
+# Dates: 2025-07, or 2025 if the month does not matter. Leave out `end` for something ongoing.
+# Text fields accept Markdown: **bold**, [link text](https://...)
+
+name: Heidi Putkuri
+tagline: Bioinformatician expanding my knowledge to data engineering and machine learning.
+location: Helsinki, Finland
+email: heidi.putkuri@hotmail.com
+links:
+  - label: GitHub
+    url: https://github.com/heksaani
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/heidi-putkuri/
+
+profile: >
+  I have hands-on experience in next-generation sequencing (NGS) data analysis,
+  spanning human genetics and microbial research. I build automated, reproducible
+  analysis pipelines and apply machine learning to biological data, in
+  high-performance and cloud computing environments. I currently work in public
+  health, automating viral sequencing data analysis and migrating databases.
+
+experience:
+  - title: Bioinformatician
+    place: Finnish Institute for Health and Welfare
+    url: https://thl.fi/en/main-page
+    start: 2025-07
+    points:
+      - Designed a PostgreSQL database for [INNUENDO](https://github.com/yetulaxman/InnuendoCliCpouta/tree/main) pipeline results and am building the Python loaders for it.
+      - Automated sequencing data analysis workflows by developing Python-based pipeline orchestration for viral sequencing data, reducing manual processing time.
+      - Part of a LIMS database migration affecting thousands of records and hundreds of users. I create SQL data views to ensure data integrity and consistency during the migration.
+    tools: [Python, SQL, PostgreSQL, Oracle, Nextflow, Docker, Git, Linux]
+
+  - title: Master's thesis researcher
+    place: University of Helsinki
+    start: 2024-06
+    end: 2024-10
+    points:
+      - Developed a machine learning model that classifies bacterial species from NGS methylation data. See the [project below](#projects).
+      - Created a reproducible analysis workflow in a version-controlled Python codebase, now part of the [publication repository](https://github.com/melinamarkkanen/Methylation).
+    tools: [Python, scikit-learn, pandas, Jupyter, Git]
+
+  - title: Research assistant
+    place: Folkhälsan Research Institute, Eye Genetics Group
+    url: https://research.folkhalsan.fi/genetics/eye-genetics
+    start: 2023-01
+    end: 2024-12
+    points:
+      - Analysed NGS data to help the genetics team identify genetic variants associated with eye diseases.
+      - Developed and maintained pipelines for quality control, alignment, variant calling and variant annotation.
+      - Contributed to migrating data storage and analysis pipelines to CSC's high-performance computing environment.
+    tools: [Python, Bash, SLURM, CSC Puhti, CSC Allas, Git, Linux]
+
+  - title: Software testing intern
+    place: FISION Oy
+    url: https://www.fision.fi/fi/
+    start: 2021-09
+    end: 2022-02
+    points:
+      - Tested the graphical user interface of the company's software products, documented bugs and worked with the development team to fix them.
+    tools: [GUI testing, Software QA, Documentation]
+
+projects:
+  - title: Classifying bacterial species using methylation patterns
+    year: 2024
+    text: >
+      A method for classifying bacterial species within complex microbial
+      communities, where traditional approaches struggle with overlapping signals.
+      I converted millions of raw methylation signals into position weight matrices and trained
+      a Random Forest classifier that reached 94% accuracy on real wastewater
+      samples. The work is part of Markkanen et al., 2026 
+    tools: [Python, scikit-learn, Random Forest]
+    links:
+      - label: Thesis
+        url: https://helda.helsinki.fi/items/bd303d03-ac17-4479-b5c5-2918cf1c96e5
+      - label: Paper
+        url: http://hdl.handle.net/10138/639317
+      - label: Code
+        url: https://github.com/melinamarkkanen/Methylation
+
+  - title: Last.fm Telegram bot
+    year: 2025
+    text: >
+      A Telegram bot that shows personal listening statistics from Last.fm: top
+      artists, top tracks and what is playing now, directly in the chat.
+    tools: [Python, Telegram API, Last.fm API]
+    links:
+      - label: Code
+        url: https://github.com/heksaani/LASTFMBOT
+    image: images/lastfm.png
+    image_alt: Telegram chat where the bot lists its commands and the top 10 tracks of the month
+
+  - title: Classifying cancer tissue types
+    year: 2024
+    text: >
+      A team project predicting the primary tissue of a cancer from its mutational
+      signatures. I led the technical core: combined the team's work into one data
+      pipeline, compared seven model types and tuned them. The best, a multi-layer
+      perceptron, reached 80% accuracy.
+    tools: [Python, scikit-learn, Plotly]
+    links:
+      - label: Notebook
+        url: https://github.com/heksaani/ML-in-molecular-biology/blob/main/GROUP_WORK/GROUP.ipynb
+    image: images/cancer-confusion-matrix.png
+    image_alt: Confusion matrix of the multi-layer perceptron across cancer types, accuracy 0.800
+  
+  - title: Metadata generator for sequencing data
+    year: 2025
+    text: >
+      A command-line tool that creates the metadata file needed by the INNUENDO
+      bacterial genomics pipeline. It pairs the FASTQ files in a folder, asks for
+      the sample details, checks them against the allowed values and writes the
+      CSV. Covered by 28 automated tests.
+    tools: [Python, pytest, uv]
+    links:
+      - label: Code
+        url: https://github.com/heksaani/metadata-generator
+
+  - title: Automated humidity monitoring
+    year: 2024
+    text: >
+      A humidity monitoring and ventilation control system for a greenhouse, built
+      with a friend on an Arduino UNO R4 WiFi. It reads sensor data in real time and
+      triggers ventilation automatically.
+    tools: [C++, Arduino]
+    links:
+      - label: Code
+        url: https://github.com/heksaani/arduino
+
+  - title: Citation manager
+    year: 2023
+    text: >
+      A team project for managing citations. GitHub Actions ran our pytest
+      tests, Pylint checks and coverage report on every push and pull request.
+    tools: [Python, pytest, Pylint, GitHub Actions]
+    links:
+      - label: Code
+        url: https://github.com/heksaani/viitteet
+
+  - title: Health data notebook
+    year: 2022
+    text: >
+      An interactive notebook that takes in personal health data and gives tailored
+      suggestions for better sleep.
+    tools: [Python, Jupyter]
+    links:
+      - label: Notebook
+        url: https://github.com/heksaani/DataScienceProject/blob/main/HealthNotebook.ipynb
+
+education:
+  - title: BSc, Data Engineering and AI
+    place: Kajaani University of Applied Sciences
+    start: 2024
+    end: 2026
+
+  - title: MSc, Life Science Informatics (Bioinformatics)
+    place: University of Helsinki
+    start: 2022
+    end: 2025
+
+  - title: BSc, Molecular Biosciences, minor in Computer Science
+    place: University of Helsinki
+    start: 2019
+    end: 2022
+
+skills:
+  - group: Programming
+    items: [Python, SQL, Bash, R, Java, Ruby, JavaScript, HTML, CSS]
+  - group: Data and machine learning
+    items: [pandas, NumPy, scikit-learn, PyTorch, TensorFlow, Tidyverse, Plotly, Optuna, MLflow]
+  - group: Databases and cloud
+    items: [Oracle, PostgreSQL, MongoDB, AWS S3, Azure]
+  - group: Infrastructure
+    items: [Linux, Docker, Git, CI/CD (GitHub Actions), pytest, GitLab, Terraform, Great Expectations]

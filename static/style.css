@@ -1,0 +1,108 @@
+@font-face { font-family: "Fira Sans"; font-weight: 400; src: url("fonts/FiraSans-Regular.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "Fira Sans"; font-weight: 400; font-style: italic; src: url("fonts/FiraSans-Italic.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "Fira Sans"; font-weight: 600; src: url("fonts/FiraSans-SemiBold.woff") format("woff"); font-display: swap; }
+
+/* Change the look here */
+:root {
+  color-scheme: light dark;
+  --paper: #ffffff;
+  --ink: #18242e;
+  --muted: #5a6872;
+  --line: #d3dade;
+  --accent: #00695c;
+  --width: 43rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #18222a;
+    --ink: #e4eaed;
+    --muted: #a0aeb7;
+    --line: #3a4852;
+    --accent: #6cc7b6;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 5rem 1.25rem 3rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 "Fira Sans", sans-serif;
+}
+
+h1 { font-size: 2.75rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; font-weight: 600; line-height: 1.2; margin-bottom: 1rem; }
+h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+
+a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+section { margin-top: 4rem; }
+
+.tagline { font-size: 1.25rem; line-height: 1.4; margin-top: 0.75rem; max-width: 32rem; }
+.profile { margin-top: 2rem; }
+
+.links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; list-style: none; padding: 0; margin-top: 0.75rem; }
+header .links { margin-top: 1.25rem; }
+
+/* The line above each entry spans all years; the thick part is when it happened */
+.axis { position: relative; height: 1.5rem; font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.axis span { position: absolute; }
+.track { position: relative; height: 1px; background: var(--line); margin-bottom: 1rem; }
+.track i { position: absolute; top: -2px; height: 5px; min-width: 3px; background: var(--accent); }
+
+.entry { margin-bottom: 2.25rem; }
+.entry ul:not(.links) { padding-left: 1.1rem; margin-top: 0.5rem; }
+.entry li + li { margin-top: 0.25rem; }
+.entry .links li { margin-top: 0; }
+.heading { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; }
+.dates { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tools { color: var(--muted); font-size: 0.9375rem; margin-top: 0.5rem; }
+
+details { margin-top: 0.5rem; }
+summary { color: var(--accent); cursor: pointer; width: fit-content; }
+details img { display: block; max-width: 100%; max-height: 32rem; margin-top: 0.75rem; }
+
+dl div { display: grid; grid-template-columns: 13rem 1fr; gap: 1rem; padding: 0.4rem 0; }
+dt { font-weight: 600; }
+dd { margin: 0; }
+
+footer { margin-top: 4rem; color: var(--muted); font-size: 0.9375rem; }
+
+@media (max-width: 36rem) {
+  body { padding-top: 3rem; }
+  h1 { font-size: 2.25rem; }
+  .heading { display: block; }
+  .axis span:nth-child(even) { display: none; }
+  dl div { grid-template-columns: 1fr; gap: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@media print {
+  @page { size: A4; margin: 13mm 17mm; }
+  :root { color-scheme: light; --paper: #fff; --ink: #18242e; --muted: #5a6872; --line: #d3dade; --accent: #00695c; }
+  body { max-width: none; padding: 0; font-size: 10pt; line-height: 1.35; }
+  h1 { font-size: 24pt; }
+  h2 { font-size: 14pt; margin-bottom: 0.5rem; break-after: avoid; }
+  h3 { font-size: 10pt; }
+  .tagline { font-size: 12pt; }
+  .profile { margin-top: 1rem; }
+  section { margin-top: 1.1rem; }
+  .tools { font-size: 9pt; margin-top: 0.15rem; }
+  .entry .links { margin-top: 0.1rem; }
+  .entry ul:not(.links) { margin-top: 0.2rem; }
+  dl div { padding: 0.15rem 0; }
+  .entry { margin-bottom: 0.8rem; break-inside: avoid; }
+  .track { margin-bottom: 0.5rem; }
+  .track, .track i { print-color-adjust: exact; }
+  .axis { break-after: avoid; }
+  .screen-only, details { display: none; }
+}
